@@ -1,6 +1,6 @@
 # Contributor: Xyqra <xyqra@xyqra.ch>
 pkgname=moltorino-git
-pkgver=r6041.810bba4b0
+pkgver=r6379.5af39aa5d
 pkgrel=1
 pkgdesc="A fork of Chatterino7 with pinned messages, polls, predictions, and more"
 arch=('x86_64')
@@ -64,7 +64,8 @@ build() {
         -DCHATTERINO_SPELLCHECK=ON \
         -DSKIP_JSON_GENERATION=ON \
         -DMOLTORINO_MEDIA_TOOLS_DIR="$media" \
-        -DCMAKE_CXX_FLAGS="$CXXFLAGS -Wno-error=uninitialized"
+        -DCMAKE_CXX_FLAGS="$CXXFLAGS -Wno-error=uninitialized" \
+        -DCMAKE_CXX_STANDARD_LIBRARIES=-lboost_charconv
     cmake --build build
 }
 
